@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>HandBiLat - Precisión</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; text-align: center; background: #fafafa; }
+    canvas { border: 1px solid #ccc; margin-top: 10px; }
+    #controls { margin: 15px; }
+    button { margin: 5px; padding: 10px 15px; font-size: 16px; }
+    #overlay {
+      position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8);
+      color:white; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      z-index:1000; font-size:20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>HandBiLat</h1>
+  <div id="overlay">
+    <h2>Gestos y Colores</h2>
+    <p>Índice levantado → Verde</p>
+    <p>Índice + Medio → Rojo</p>
+    <p>Pulgar levantado → Amarillo</p>
+    <p>Mano abierta → Azul</p>
+    <p><em>Objetivo: Guía ambos puntos hasta encontrarse en la diana</em></p>
+    <button onclick="startGame()">Comenzar</button>
+  </div>
+  <div id="controls">
+    <button onclick="toggleVideo()">Video</button>
+    <button onclick="startGame()">Iniciar</button>
+    <button onclick="stopGame()">Detener</button>
+    <button onclick="resetGame()">Reiniciar</button>
+    <button onclick="togglePrecision()">Precisión</button>
+    <button onclick="downloadCSV()">Descargar CSV</button>
+  </div>
+  <video id="video" width="400" height="300" autoplay playsinline style="display:none;"></video>
+  <canvas id="canvas" width="800" height="600"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
